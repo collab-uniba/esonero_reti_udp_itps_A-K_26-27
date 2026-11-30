@@ -8,7 +8,7 @@ on:
 jobs:
   smoke-test:
     # Skip in the template repository itself, where client and server are empty
-    if: github.repository != 'collab-uniba/esonero_reti_tcp_itps_A-K_26-27'
+    if: github.repository != 'collab-uniba/esonero_reti_udp_itps_A-K_26-27'
     strategy:
       fail-fast: false
       matrix:
