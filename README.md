@@ -1,11 +1,11 @@
-# Esonero TCP - Corso di Reti di Calcolatori - ITPS A-K 2026-27
+# Esonero UDP - Corso di Reti di Calcolatori - ITPS A-K 2026-27
 
-Repository per l'assegnazione della prima prova di esonero: client-server TCP.
+Repository per l'assegnazione della seconda prova di esonero: client-server UDP.
 
 
 ## Descrizione
 
-Questo repository contiene la struttura base per lo sviluppo di un'applicazione client-server TCP in linguaggio C, utilizzando l'API socket (BSD socket su Linux e macOS, Winsock su Windows). Il codice è progettato per essere portabile su sistemi operativi **Windows**, **Linux** e **macOS**.
+Questo repository contiene la struttura base per lo sviluppo di un'applicazione client-server UDP in linguaggio C, utilizzando l'API socket (BSD socket su Linux e macOS, Winsock su Windows). Il codice è progettato per essere portabile su sistemi operativi **Windows**, **Linux** e **macOS**.
 
 ## Struttura del Repository
 
@@ -41,6 +41,7 @@ Il repository è organizzato in due progetti Eclipse CDT separati, più la carte
    ```bash
    git clone <url-del-tuo-repository>
    ```
+5. Aprire la scheda **Actions** del repository su GitHub e verificare che i workflow siano abilitati: se compare un avviso di workflow disabilitati, abilitarli (oppure in _Settings → Actions → General_ scegliere **Allow all actions and reusable workflows**). Senza questo passo la [verifica automatica](#verifica-automatica) non parte
 
 ### 2. Importare i progetti in Eclipse
 
@@ -59,6 +60,15 @@ I progetti contengono tre configurazioni già pronte, una per sistema operativo:
 La scelta è salvata nel workspace di Eclipse, non nel repository: in una coppia ciascuno usa la propria configurazione senza modificare file versionati. Prerequisiti del compilatore:
 - **macOS**: Xcode Command Line Tools (`xcode-select --install`)
 - **Windows**: MinGW-w64 installato
+
+### 4. Partire dalla soluzione TCP
+
+Possono svolgere questo esonero solo gli studenti (da soli o in coppia) che hanno consegnato e superato il primo esonero (TCP). Il punto di partenza è la soluzione consegnata, ma **non va copiata e incollata al posto dei file di questo repository: va adattata al template UDP**. Il modo più semplice è partire dai `main.c` di questo repository e riportarci, pezzo per pezzo, il codice TCP che resta valido:
+- **da conservare così com'è, dal template UDP**: il blocco di `#include` iniziale (rispetto al TCP aggiunge `<sys/time.h>`, necessario per il timeout, e `socklen_t` per Windows), la funzione `clearwinsock()`, l'inizializzazione di Winsock e, nel server, `setvbuf`;
+- **da riportare dalla soluzione TCP**: la lettura degli argomenti, il parsing di `-r`, la conversione e la gestione degli errori del server, le stampe dell'output e del log. Sono le parti che non dipendono dal trasporto;
+- **da riscrivere per UDP**: creazione del socket, invio e ricezione (`sendto()`/`recvfrom()` al posto di `connect()`/`send()`/`recv()`, `listen()` e `accept()`), più le parti nuove descritte nell'[assegnazione](Assegnazione.md): risoluzione del nome, timeout, validazione dei datagrammi;
+- se la soluzione TCP aveva altri file `.c` oltre a `main.c`, copiateli in `src/` e adattateli allo stesso modo: la verifica automatica e la correzione compilano tutti i `.c` della cartella;
+- **non copiate `protocol.h`**: usate quello di questo repository. Rispetto al primo esonero ha le nuove costanti `DEFAULT_SERVER_NAME` (che sostituisce `DEFAULT_SERVER_IP`) e `TIMEOUT_SEC`, e non ha più `QUEUE_SIZE`. Se nel vecchio `protocol.h` avevate aggiunto prototipi o costanti vostre, riportate solo quelle.
 
 ## File Principali
 
@@ -172,12 +182,12 @@ git config --global pull.rebase false
 
    Dopo aver aggiunto i file alla staging area, creare un commit con un messaggio descrittivo:
    ```bash
-   git commit -m "Implementazione logica client-server TCP"
+   git commit -m "Migrazione del client-server a UDP"
    ```
 
    Il messaggio del commit dovrebbe descrivere brevemente le modifiche apportate. Altri esempi:
    ```bash
-   git commit -m "Aggiunta funzione di gestione connessioni"
+   git commit -m "Aggiunta risoluzione del nome del server"
    git commit -m "Implementazione protocollo comunicazione"
    git commit -m "Fix gestione errori socket"
    ```
