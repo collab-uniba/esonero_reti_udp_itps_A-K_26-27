@@ -12,9 +12,9 @@
 #include <stdint.h>
 
 // Shared application parameters
-#define DEFAULT_SERVER_IP "127.0.0.1"
+#define DEFAULT_SERVER_NAME "localhost"  // Default server (-s): host name or IP address
 #define SERVER_PORT 56700          // Default server port
-#define QUEUE_SIZE 5               // Size of pending connections queue (server)
+#define TIMEOUT_SEC 5              // Client: seconds to wait for the response
 
 #define CODE_LEN 4                 // ISO 4217 currency code: 3 letters + '\0'
 #define MAX_AMOUNT 100000.0f       // Largest amount accepted by the server
@@ -24,14 +24,14 @@
 #define STATUS_INVALID_CURRENCY 1
 #define STATUS_INVALID_AMOUNT 2
 
-// Request message (client -> server), 12 bytes
+// Request datagram (client -> server), 12 bytes
 typedef struct {
     char from[CODE_LEN];   // Source currency code, null-terminated (e.g. "EUR")
     char to[CODE_LEN];     // Target currency code, null-terminated (e.g. "USD")
     uint32_t amount;       // Amount: bits of a float, network byte order
 } conversion_request_t;
 
-// Response message (server -> client), 8 bytes
+// Response datagram (server -> client), 8 bytes
 typedef struct {
     uint32_t status;       // STATUS_* code, network byte order
     uint32_t amount;       // Converted amount: bits of a float, network byte order
