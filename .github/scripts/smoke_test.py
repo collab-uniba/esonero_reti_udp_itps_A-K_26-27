@@ -199,7 +199,7 @@ def test_server(server, client):
     # Datagrams of the wrong size must be ignored: no response, no log line
     if expected_log:
         frm, to, amount = parse_request(LONG_REQUEST)
-        for name, payload in (("datagramma troppo corto (5 byte) ignorato", b"m\0\0\0k"),
+        for name, payload in (("datagramma troppo corto (5 byte) ignorato", b"E\0\0\0U"),
                               ("datagramma troppo lungo (20 byte) ignorato",
                                struct.pack("!4s4sf", frm.encode(), to.encode(), amount) + bytes(8))):
             if not ignored(DEFAULT_PORT, payload):
