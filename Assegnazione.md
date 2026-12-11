@@ -198,7 +198,7 @@ Con `-s 127.0.0.1` l'output del primo esempio diventa `Ricevuto risultato dal se
 
 ## Consegna
 
-- **Scadenza**: _DA DEFINIRE_
+- **Scadenza**: 21 dicembre 2026, ore 23:59
 - **Form di prenotazione / consegna**: [link](https://docs.google.com/forms/d/e/1FAIpQLSf-vOEtJGrMxmw_C50LnXkS63_U-BKKYDlL66JK2whxfnbdgQ/viewform) (Ctrl/Cmd-clic per aprire in una nuova scheda)
 - **Formato**: link al repository GitHub **privato**, con l'utente `correttore-lab-reti` aggiunto come collaboratore in lettura (vedi README)
 - **Risultati**: [link](https://collab-uniba.github.io/correzione_esonero_reti_udp_itps_A-K_26-27/aggregate-report.html) (Ctrl/Cmd-clic per aprire in una nuova scheda)
